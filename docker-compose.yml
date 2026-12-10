@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_SPEECH: ${WITH_SPEECH:-0}
+    image: english-coach
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Optional grammar checker: docker compose --profile grammar up -d
+  # then set LANGUAGETOOL_URL=http://languagetool:8010 in .env
+  languagetool:
+    image: erikvl87/languagetool
+    profiles: ["grammar"]
+    environment:
+      - Java_Xmx=1g
+    restart: unless-stopped

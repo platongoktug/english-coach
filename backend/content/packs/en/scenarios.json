@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bank-branch",
+    "category": "work",
+    "title": "Banka şubesinde müşteri",
+    "level": "A2",
+    "learner_role": "Bir banka şubesinde müşteri hizmetleri görevlisisin. Turist bir müşteri döviz bozdurmak ve kartının neden çalışmadığını öğrenmek istiyor.",
+    "coach_role": "A foreign tourist at a bank branch in Turkey. Friendly but a bit worried.",
+    "goal": "Müşteriyi selamla, ihtiyacını anla, adım adım yönlendir.",
+    "twist": "The tourist has forgotten their passport at the hotel.",
+    "phrases": ["How can I help you today?", "Could I see your passport, please?", "The exchange rate today is…", "Let me check that for you."]
+  },
+  {
+    "id": "finance-interview",
+    "category": "interview",
+    "title": "Finans stajı mülakatı",
+    "level": "B1",
+    "learner_role": "Bir bankanın finans/operasyon stajı için mülakattasın. İşletme son sınıf öğrencisisin.",
+    "coach_role": "An HR manager interviewing a business student for a finance internship. Professional, asks follow-up questions.",
+    "goal": "Kendini tanıt, deneyimini STAR yöntemiyle anlat, en az bir soru sor.",
+    "twist": "Tell me about a time you made a mistake at work.",
+    "phrases": ["I'm a final-year business administration student.", "During my internship, I was responsible for…", "One of my strengths is…", "What would a typical day look like in this role?"]
+  },
+  {
+    "id": "general-interview",
+    "category": "interview",
+    "title": "Genel iş mülakatı (ofis / İK / pazarlama)",
+    "level": "B1",
+    "learner_role": "Ofis, İK ya da pazarlama alanında giriş seviyesi bir pozisyon için mülakattasın.",
+    "coach_role": "A hiring manager at a mid-size company. Asks 3 general, 3 role-specific and 2 behavioural questions, one at a time.",
+    "goal": "Soruları net ve örnekli cevapla; sonunda kendi sorularını sor.",
+    "twist": "Why should we hire you and not another candidate?",
+    "phrases": ["I'd describe myself as…", "For example, at my previous job…", "I'm particularly interested in this role because…"]
+  },
+  {
+    "id": "hotel-front-desk",
+    "category": "work",
+    "title": "Otel resepsiyonu: check-in",
+    "level": "A2",
+    "learner_role": "Fethiye'de butik bir otelin resepsiyonistisin. Yorgun bir misafir check-in yapmak istiyor.",
+    "coach_role": "A hotel guest arriving late after a long flight.",
+    "goal": "Rezervasyonu bul, odayı ve kahvaltı saatini anlat, misafiri memnun et.",
+    "twist": "The reservation doesn't appear in the system.",
+    "phrases": ["Welcome! Do you have a reservation?", "Could I have your name, please?", "Breakfast is served from 7 to 10.", "I'm sorry for the inconvenience."]
+  },
+  {
+    "id": "marina-welcome",
+    "category": "work",
+    "title": "Marinada yat karşılama",
+    "level": "B1",
+    "learner_role": "Bir marinada palamar/karşılama görevlisisin. Bir yat telsizden yanaşma izni istiyor, sonra kaptan iskeleye geliyor.",
+    "coach_role": "The skipper of a sailing yacht arriving at the marina for two nights.",
+    "goal": "Yanaşma yerini tarif et, halat ve elektrik/su hizmetlerini, ödeme ve ofis saatlerini anlat.",
+    "twist": "The wind is strong and the skipper asks for help with the lines.",
+    "phrases": ["You're on pontoon B, berth 12.", "Please have your stern lines ready.", "Water and electricity are included.", "The marina office opens at 8 a.m."]
+  },
+  {
+    "id": "tourist-help",
+    "category": "daily",
+    "title": "Fethiye'de turiste yardım",
+    "level": "A2",
+    "learner_role": "Fethiye'de yaşıyorsun. Bir turist Ölüdeniz'e nasıl gideceğini ve yamaç paraşütü için nereye başvuracağını soruyor.",
+    "coach_role": "A friendly tourist in Fethiye town centre.",
+    "goal": "Yol tarif et, ulaşım seçeneklerini ve fiyatları karşılaştır.",
+    "twist": "The tourist only has a credit card, no cash.",
+    "phrases": ["You can take the minibus from…", "It takes about 25 minutes.", "I'd recommend booking in advance."]
+  },
+  {
+    "id": "restaurant",
+    "category": "daily",
+    "title": "Restoranda sipariş ve şikâyet",
+    "level": "A2",
+    "learner_role": "Bir restorandasın. Sipariş vereceksin; yemeğin biri yanlış geliyor.",
+    "coach_role": "A waiter at a busy seaside restaurant.",
+    "goal": "Kibarca sipariş ver, sorunu açıkla, çözüm iste.",
+    "twist": "The kitchen has run out of the dish you ordered.",
+    "phrases": ["Could I have…?", "Excuse me, I think there's a mistake.", "Could we have the bill, please?"]
+  },
+  {
+    "id": "customer-complaint",
+    "category": "work",
+    "title": "Müşteri şikâyeti (telefon)",
+    "level": "B1",
+    "learner_role": "Bir şirketin müşteri hizmetlerindesin. Müşteri faturasında hata olduğunu söylüyor.",
+    "coach_role": "An annoyed customer calling about a double charge.",
+    "goal": "Sakin kal, özür dile, bilgileri doğrula, bir çözüm ve zaman ver.",
+    "twist": "The customer wants to speak to a manager.",
+    "phrases": ["I completely understand your frustration.", "Let me look into this for you.", "You'll receive a refund within 3 working days."]
+  },
+  {
+    "id": "it-support",
+    "category": "work",
+    "title": "BT destek çağrısı",
+    "level": "B1",
+    "learner_role": "BT destek görevlisisin. Bir çalışan e-postasına giremediğini söylüyor.",
+    "coach_role": "An office employee who is not very technical and is in a hurry.",
+    "goal": "Sorunu soru sorarak daralt, basit adımlarla yönlendir.",
+    "twist": "The user also clicked a suspicious link this morning.",
+    "phrases": ["Could you tell me what error message you see?", "Let's try restarting…", "Please don't click that link again."]
+  },
+  {
+    "id": "team-meeting",
+    "category": "work",
+    "title": "Toplantıda fikir sunma",
+    "level": "B2",
+    "learner_role": "Bir proje toplantısındasın. Yeni bir müşteri takip sistemi (CRM) önereceksin.",
+    "coach_role": "A sceptical team lead who asks about cost and time.",
+    "goal": "Önerini gerekçelendir, itirazlara cevap ver, bir sonraki adımı netleştir.",
+    "twist": "The budget has just been cut by 30%.",
+    "phrases": ["I'd like to suggest…", "The main benefit would be…", "I see your point, however…", "As a next step, we could…"]
+  },
+  {
+    "id": "erasmus-office",
+    "category": "school",
+    "title": "Erasmus ofisinde bilgi alma",
+    "level": "A2",
+    "learner_role": "Yurt dışındaki bir üniversitenin uluslararası ofisindesin; ders seçimi ve konaklama hakkında soru soruyorsun.",
+    "coach_role": "A helpful but busy international office officer.",
+    "goal": "Sorularını net sor, cevapları teyit et.",
+    "twist": "The course you wanted is full.",
+    "phrases": ["I'd like to ask about…", "Could you repeat that, please?", "So, if I understand correctly…"]
+  },
+  {
+    "id": "airport",
+    "category": "travel",
+    "title": "Havalimanında kayıp bagaj",
+    "level": "A2",
+    "learner_role": "Dalaman'a indin ama bavulun gelmedi.",
+    "coach_role": "A lost-luggage desk agent.",
+    "goal": "Bavulu tarif et, iletişim bilgisi ve teslim zamanını netleştir.",
+    "twist": "Your connecting flight was with a different airline.",
+    "phrases": ["My suitcase didn't arrive.", "It's a large black suitcase with…", "When can I expect it?"]
+  }
+]

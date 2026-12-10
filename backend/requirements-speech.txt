@@ -1,0 +1,2 @@
+# Optional: server-side speech recognition (downloads the Whisper model on first use)
+faster-whisper>=1.1

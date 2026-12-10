@@ -1,0 +1,16 @@
+[
+  {"code": "TENSE", "label": "Zaman / kip", "example": "I live here since 2020 → I have lived here since 2020"},
+  {"code": "ARTICLE", "label": "Artikel (a / an / the)", "example": "I have reservation → I have a reservation"},
+  {"code": "PLURAL", "label": "Çoğul / sayılabilirlik", "example": "two night → two nights"},
+  {"code": "AGREEMENT", "label": "Özne–fiil uyumu", "example": "She work here → She works here"},
+  {"code": "PRONOUN", "label": "Zamir (he / she / it)", "example": "My sister… he is a nurse → she is a nurse"},
+  {"code": "MISSING_WORD", "label": "Eksik özne / fiil", "example": "Is very expensive → It is very expensive"},
+  {"code": "PREPOSITION", "label": "Edat", "example": "good in English → good at English"},
+  {"code": "WORD_ORDER", "label": "Kelime sırası / soru yapısı", "example": "Where you are going? → Where are you going?"},
+  {"code": "WORD_CHOICE", "label": "Kelime seçimi / eşdizim", "example": "do a mistake → make a mistake"},
+  {"code": "FALSE_FRIEND", "label": "Yanlış arkadaş", "example": "He is very sympathetic (= sempatik) → He is very likeable"},
+  {"code": "REGISTER", "label": "Üslup (fazla resmî / kaba)", "example": "Give me the bill → Could I have the bill, please?"},
+  {"code": "SPELLING", "label": "Yazım / büyük harf", "example": "i recieve → I receive"},
+  {"code": "PUNCTUATION", "label": "Noktalama", "example": "Hello how are you → Hello, how are you?"},
+  {"code": "PRONUNCIATION", "label": "Olası telaffuz sorunu", "example": "ship / sheep karışması (ses kaydından)"}
+]

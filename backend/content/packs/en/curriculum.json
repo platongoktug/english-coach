@@ -1,0 +1,27 @@
+{
+  "A1": {
+    "grammar": ["to be (am / is / are)", "have got / have", "present simple (positive, negative, questions)", "there is / there are", "a / an / the: basics", "plural nouns", "possessive adjectives (my, your…)", "can for ability and requests", "imperatives", "prepositions of place and time (in / on / at)", "question words"],
+    "tasks": ["introduce yourself", "ask for prices and times", "order food and drinks", "describe your daily routine"],
+    "themes": ["numbers, time, dates", "family", "food and drink", "city and directions"]
+  },
+  "A2": {
+    "grammar": ["present continuous vs present simple", "past simple (regular and irregular)", "going to vs will (basics)", "comparatives and superlatives", "some / any, much / many / a lot of", "adverbs of frequency", "should, have to, must (basics)", "present perfect with ever / never", "object pronouns"],
+    "tasks": ["tell a short story about last weekend", "make plans and arrangements", "ask for and give advice", "give and follow directions"],
+    "themes": ["travel and transport", "shopping", "hotel and holidays", "work routines", "health basics"]
+  },
+  "B1": {
+    "grammar": ["present perfect vs past simple", "past continuous", "used to", "first and second conditionals", "passive (present and past)", "relative clauses (who / which / that / where)", "modals of deduction (must / might / can't)", "reported speech (basics)", "gerund vs infinitive (common verbs)", "common phrasal verbs"],
+    "tasks": ["give and justify an opinion", "complain politely and ask for a solution", "write an informal e-mail", "describe an experience in detail", "answer common interview questions"],
+    "themes": ["work and internships", "customer service", "money and banking", "environment", "technology"]
+  },
+  "B2": {
+    "grammar": ["present perfect continuous", "past perfect", "third and mixed conditionals", "passive in all tenses", "reported speech (questions, commands)", "wish / if only", "past modals (should have, might have)", "non-defining relative clauses", "contrast linkers (although, however, whereas)", "collocations"],
+    "tasks": ["take part in a discussion", "give a short presentation", "write a formal e-mail or cover letter", "compare pros and cons", "negotiate simple terms"],
+    "themes": ["business and finance", "careers", "media and news", "society"]
+  },
+  "C1": {
+    "grammar": ["inversion (Not only… / Rarely…)", "cleft sentences (What I need is…)", "impersonal passive (It is said that…)", "hedging (It seems / It could be argued)", "idioms and register shifts"],
+    "tasks": ["negotiate and persuade", "write academic or professional texts", "handle difficult conversations diplomatically"],
+    "themes": ["economics", "law and contracts", "leadership", "culture"]
+  }
+}

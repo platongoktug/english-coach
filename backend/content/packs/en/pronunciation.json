@@ -1,0 +1,18 @@
+{
+  "trouble_sounds": [
+    {"topic": "/θ/ ve /ð/", "examples": ["think", "three", "this", "mother"], "tip": "Dil ucu üst ve alt dişlerin arasına hafifçe çıkar; 't' ya da 'z' gibi söyleme."},
+    {"topic": "/w/ ve /v/", "examples": ["west", "vest", "wine", "vine"], "tip": "/w/ için dudakları yuvarla, dişler dudağa değmesin; /v/ için üst dişler alt dudağa değer."},
+    {"topic": "Kısa ve uzun ünlüler", "examples": ["ship", "sheep", "full", "fool"], "tip": "Uzun ünlüyü gerçekten uzat; anlam değişir."},
+    {"topic": "/æ/ ve /e/", "examples": ["bad", "bed", "man", "men"], "tip": "/æ/ için ağzı daha geniş aç, 'a' ile 'e' arası bir ses."},
+    {"topic": "Sondaki ötümlü ünsüzler", "examples": ["bag", "back", "had", "hat"], "tip": "Türkçedeki gibi sondaki b / d / g sesini sertleştirme."},
+    {"topic": "Baştaki ünsüz kümeleri", "examples": ["school", "street", "sport", "spring"], "tip": "Önüne ünlü ekleme: 'ıskul' değil 'skul'."},
+    {"topic": "Okunmayan harfler", "examples": ["know", "listen", "Wednesday", "receipt"], "tip": "Yazıldığı gibi okuma; sözlükteki IPA'ya bak."},
+    {"topic": "Zayıf biçimler", "examples": ["to", "for", "can", "and"], "tip": "Cümle içinde vurgusuz kelimeler kısalır: 'for' → /fə/."}
+  ],
+  "minimal_pairs": [
+    ["ship", "sheep"], ["live", "leave"], ["full", "fool"], ["bad", "bed"], ["man", "men"],
+    ["west", "vest"], ["wine", "vine"], ["think", "sink"], ["three", "tree"], ["they", "day"],
+    ["bag", "back"], ["had", "hat"], ["cup", "cap"], ["walk", "work"], ["hot", "hut"],
+    ["light", "right"], ["fan", "van"], ["cheap", "sheep"], ["bit", "beat"], ["pull", "pool"]
+  ]
+}

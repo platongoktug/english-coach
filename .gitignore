@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+backend/static/
+data/
+!data/.gitkeep
+.env
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
