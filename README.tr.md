@@ -1,41 +1,27 @@
 # English Coach — seni hatırlayan İngilizce koçu
 
-Türkçe konuşanlar için yapay zekâ destekli bir İngilizce koçu. Normal bir sohbet bittiğinde her şey unutulur. Bu uygulama ise seni hatırlar: beceri bazında seviyelerini, aralıklı tekrarla planlanan kelime kartlarını, türüne göre etiketlenmiş her düzeltmeyi ve her seansta ne yaptığını saklar. Koç bunları her derste kullanır. Açıklamaları Türkçe yapar, alıştırmaları İngilizce yaptırır ve özellikle **senin** tekrar tekrar yaptığın hatalara odaklanır.
+**▶ Uygulamayı aç: [platongoktug.github.io/english-coach](https://platongoktug.github.io/english-coach/)**
 
-## Neler var?
+Türkçe konuşanlar için yapay zekâ destekli bir İngilizce koçu. Tamamen tarayıcıda çalışır: kurulum ve sunucu gerekmez.
 
-- **Seviye tespiti:** 5 ya da 15 dakikalık uyarlanabilir test, sonuç her beceri için ayrı verilir.
-- **Günlük ders:** Önce vakti gelen kelimelerin tekrarı, sonra kuralı örneklerden kendin bulursun, alıştırma yaparsın, en sonda kısa bir konuşma.
-- **Konuşma pratiği:** Finans stajı mülakatı, banka şubesi, otel resepsiyonu, marinada yat karşılama, müşteri şikâyeti, BT destek gibi 12 gerçekçi senaryo.
-- **Yazma kliniği:** Hatalar kodlarıyla işaretlenir, metni sen yeniden yazarsın, sonra 4 ölçütte puan alırsın. İstersen LanguageTool ikinci göz olarak devreye girer.
-- **Dinleme ve dikte:** Metni gizli ses oynatıcıları ve mini hikâyeler.
-- **Telaffuz:** CMUdict'ten IPA ve vurgu, yaklaşık Türkçe okunuş, minimal çiftler ve mikrofonla kontrol.
-- **Kendi metnimden ders:** Bir iş ilanı, menü ya da e-posta yapıştırırsın. Uygulama metnin ne kadarının seviyenin üstünde olduğunu CEFR-J listesiyle ölçer.
-- **Tekrar:** Kartlar FSRS algoritmasıyla tam unutmak üzereyken karşına çıkar.
-- **İlerleme:** Seri, günlük etkinlik, son 14 günün hatalarının bir önceki 14 günle karşılaştırması, seviye geçmişi.
-- **MCP sunucusu:** Aynı hafızaya Claude, Gemini CLI ya da başka bir MCP istemcisinden de ulaşabilirsin.
+Normal bir yapay zekâ sohbeti bittiğinde her şey unutulur. Bu uygulama seni hatırlar: beceri bazında seviyelerini, aralıklı tekrarla planlanan kelime kartlarını, türüne göre etiketlenmiş her düzeltmeyi ve her seansta ne yaptığını saklar. Koç bunları her derste kullanır. Açıklamaları Türkçe yapar, alıştırmaları İngilizce yaptırır ve özellikle senin tekrar tekrar yaptığın hatalara odaklanır.
 
-Uygulama bir PWA: telefonda aç, "Ana ekrana ekle" de, uygulama gibi çalışsın.
+## Nasıl kullanılır?
 
-## Kurulum (Docker)
+1. Linki aç. Kısa karşılama ekranında hedefini ve günlük süreni seç.
+2. Koçu bir modele bağla. En kolayı Google Gemini: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinden ücretsiz bir anahtar al ve yapıştır. Anahtarın yalnızca senin tarayıcında saklanır. İstersen önce anahtarsız demo moduyla da deneyebilirsin.
+3. Beş dakikalık seviye testini yap. Bundan sonra "Bugün" ekranı her gün sana bir plan sunar: kelime tekrarı, günün dersi ve mini görev.
 
-```bash
-cp .env.example .env      # LLM_PROVIDER seç ve anahtarını gir (denemek için "mock" kalabilir)
-docker compose up -d --build
-# tarayıcıda http://localhost:8000
-```
+**Uygulama gibi kurmak için:**
+- **Bilgisayarda:** Chrome ya da Edge'de adres çubuğundaki "Yükle" simgesine bas.
+- **iPhone'da:** Safari'de Paylaş menüsünden "Ana Ekrana Ekle"yi seç.
 
-Ücretsiz ve yerelde çalışan bir model istersen: Ollama'yı kur, `ollama pull llama3.1` çalıştır, `.env` dosyasına `LLM_PROVIDER=openai` yaz.
+App Store gerekmez.
 
-Telefondan aynı Wi-Fi üzerinden bağlanacaksan `.env` dosyasında mutlaka bir `APP_TOKEN` belirle. Aynı anahtarı uygulamanın Ayarlar ekranına da gir.
+## Verilerin nerede?
 
-## Hafıza nasıl çalışıyor?
+Seansların, kelimelerin ve hatalar yalnızca kullandığın tarayıcıda (IndexedDB) durur. Konuşmalar doğrudan seçtiğin model sağlayıcısına gider, başka bir yere gönderilmez.
 
-Koç her cevabının sonuna senin görmediğin küçük bir JSON bloğu ekler: düzeltmeler, yeni kelimeler, seviye güncellemeleri ve seans özeti. Sunucu bu bloğu doğrulayıp veritabanına yazar. Bir sonraki derste koça şunlar verilir:
-- en sık yaptığın hata türleri ve 14 günlük eğilimleri,
-- bugün tekrar zamanı gelen kelimeler,
-- son seansların özeti ve sana verilen görev.
+Tarayıcı verilerini temizlersen hafızan silinir. Bu yüzden Ayarlar'dan ara sıra **Yedeği indir** demeni öneririm. Aynı yedeği başka bir cihaza yükleyerek hafızanı oraya da taşıyabilirsin.
 
-Yedek almak için Ayarlar ekranındaki **Yedeği indir** düğmesini kullan. Oradan öğrenme günlüğünü CSV olarak da indirebilirsin.
-
-Ayrıntılar, API ve MCP kurulumu için İngilizce [README](README.md) dosyasına bak.
+Teknik ayrıntılar ve geliştirme için İngilizce [README](README.md) dosyasına bak.

@@ -1,8 +1,4 @@
-import { api } from "./api";
-
 // ---------- text to speech ----------
-
-let audioEl: HTMLAudioElement | null = null;
 
 function pickVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis?.getVoices() || [];
@@ -13,20 +9,10 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   );
 }
 
-export async function speak(text: string, opts: { server: boolean; rate?: number } = { server: false }) {
+export async function speak(text: string, opts: { rate?: number } = {}) {
   stopSpeaking();
   const clean = text.replace(/[*_`#>]/g, "").trim();
-  if (!clean) return;
-  if (opts.server) {
-    try {
-      const blob = await api<Blob>("/speech/tts", { body: { text: clean } });
-      audioEl = new Audio(URL.createObjectURL(blob));
-      audioEl.playbackRate = opts.rate || 1;
-      await audioEl.play();
-      return;
-    } catch { /* fall back to the browser voice */ }
-  }
-  if (!("speechSynthesis" in window)) return;
+  if (!clean || !("speechSynthesis" in window)) return;
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = "en-US";
   u.rate = opts.rate || 0.95;
@@ -36,7 +22,6 @@ export async function speak(text: string, opts: { server: boolean; rate?: number
 }
 
 export function stopSpeaking() {
-  audioEl?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
@@ -72,34 +57,12 @@ function browserRecognizer(): SR | null {
   return C ? new C() : null;
 }
 
-export function canRecord(server: boolean): boolean {
-  if (server) return !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
+export function canRecord(): boolean {
   return !!browserRecognizer();
 }
 
 /** Starts listening; call the returned stop() to finish. */
-export async function startRecording(server: boolean, onDone: (t: Transcript) => void, onError: (msg: string) => void): Promise<() => void> {
-  if (server) {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const rec = new MediaRecorder(stream);
-    const chunks: Blob[] = [];
-    rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.onstop = async () => {
-      stream.getTracks().forEach((t) => t.stop());
-      const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
-      const ext = (rec.mimeType || "audio/webm").includes("mp4") ? "mp4" : "webm";
-      const form = new FormData();
-      form.append("file", blob, `speech.${ext}`);
-      try {
-        const r = await api<{ text: string; low_confidence: string[] }>("/speech/transcribe", { form });
-        onDone({ text: r.text, lowConfidence: r.low_confidence });
-      } catch (e) {
-        onError((e as Error).message);
-      }
-    };
-    rec.start();
-    return () => rec.state !== "inactive" && rec.stop();
-  }
+export async function startRecording(onDone: (t: Transcript) => void, onError: (msg: string) => void): Promise<() => void> {
   const sr = browserRecognizer();
   if (!sr) throw new Error("Bu tarayıcı konuşma tanımayı desteklemiyor (Chrome ya da Edge dene).");
   sr.lang = "en-US";

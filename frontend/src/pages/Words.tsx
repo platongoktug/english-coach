@@ -1,92 +1,82 @@
 import { useEffect, useState } from "react";
-import { api, type Pron, type Word } from "../api";
-import { useApp } from "../context";
+import { loadLexicon, pronounce } from "../core/lexicon";
+import { addWord, deleteWord, listWords, updateWord, wordReviews } from "../core/service";
+import type { Pron, Word } from "../core/types";
 import { speak } from "../speech";
+import { useApp } from "../store";
+import { fmtDate } from "../util";
 
-type Details = { word: Word; pronunciation: Pron | null; examples: { en: string; tr: string; source: string }[]; reviews: { rating: number; at: string }[] };
-const FILTERS: Record<string, string> = { all: "Hepsi", due: "Tekrar zamanı", learning: "Öğreniliyor", mature: "Oturmuş" };
+const FILTERS: Record<string, string> = { all: "Hepsi", due: "Tekrar zamanı gelen", learning: "Yeni öğrenilen", mature: "Oturmuş" };
 
-function WordModal({ id, onClose, onChanged }: { id: number; onClose: () => void; onChanged: () => void }) {
-  const { meta } = useApp();
-  const [d, setD] = useState<Details | null>(null);
+function WordDrawer({ word, onClose, onChanged }: { word: Word; onClose: () => void; onChanged: () => void }) {
+  const [pron, setPron] = useState<Pron | null>(null);
+  const [reviews, setReviews] = useState<{ rating: number; at: string }[]>([]);
   const [edit, setEdit] = useState(false);
-  const [form, setForm] = useState({ term: "", meaning_tr: "", example: "" });
+  const [form, setForm] = useState({ term: word.term, meaning_tr: word.meaning_tr, example: word.example });
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    api<Details>(`/words/${id}/details`).then((x) => {
-      setD(x);
-      setForm({ term: x.word.term, meaning_tr: x.word.meaning_tr, example: x.word.example });
-    }).catch((e) => setErr(e.message));
-  }, [id]);
+    loadLexicon().then(() => setPron(pronounce(word.term) || pronounce(word.term.split(" ")[0])));
+    wordReviews(word.id).then(setReviews);
+  }, [word]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function save() {
-    try {
-      await api(`/words/${id}`, { method: "PATCH", body: form });
-      onChanged();
-      onClose();
-    } catch (e) { setErr((e as Error).message); }
-  }
-  async function toggleSuspend() {
-    await api(`/words/${id}`, { method: "PATCH", body: { suspended: !d?.word.suspended } });
-    onChanged();
-    onClose();
-  }
-  async function remove() {
-    if (!confirm(`"${d?.word.term}" kartı silinsin mi? Tekrar geçmişi de silinir.`)) return;
-    await api(`/words/${id}`, { method: "DELETE" });
-    onChanged();
-    onClose();
+    try { await updateWord(word.id, form); onChanged(); onClose(); } catch (e) { setErr((e as Error).message); }
   }
 
   return (
-    <div className="modal-back" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+    <div className="drawer-back" onClick={onClose}>
+      <div className="drawer" role="dialog" aria-label={word.term} onClick={(e) => e.stopPropagation()}>
+        <div className="row"><span className="spacer" /><button className="btn text" onClick={onClose}>Kapat</button></div>
         {err && <div className="alert">{err}</div>}
-        {!d ? <div className="spinner" /> : edit ? (
+        {edit ? (
           <>
             <h2 style={{ marginTop: 0 }}>Kartı düzenle</h2>
             <label className="field"><span>İngilizce</span><input type="text" value={form.term} onChange={(e) => setForm({ ...form, term: e.target.value })} /></label>
-            <label className="field"><span>Türkçe</span><input type="text" value={form.meaning_tr} onChange={(e) => setForm({ ...form, meaning_tr: e.target.value })} /></label>
-            <label className="field"><span>Örnek cümle</span><textarea rows={2} value={form.example} onChange={(e) => setForm({ ...form, example: e.target.value })} /></label>
-            <div className="row"><button className="btn" onClick={save}>Kaydet</button><button className="btn secondary" onClick={() => setEdit(false)}>Vazgeç</button></div>
+            <label className="field"><span>Türkçesi</span><input type="text" value={form.meaning_tr} onChange={(e) => setForm({ ...form, meaning_tr: e.target.value })} /></label>
+            <label className="field"><span>Örnek cümle</span><textarea rows={3} value={form.example} onChange={(e) => setForm({ ...form, example: e.target.value })} /></label>
+            <div className="row"><button className="btn" onClick={save}>Kaydet</button><button className="btn quiet" onClick={() => setEdit(false)}>Vazgeç</button></div>
           </>
         ) : (
           <>
+            <h1 style={{ marginBottom: 4 }}><span className="hl">{word.term}</span></h1>
             <div className="row">
-              <h2 style={{ margin: 0 }}>{d.word.term}</h2>
-              <button className="btn ghost" onClick={() => speak(d.word.term, { server: !!meta?.features.server_tts })}>🔊</button>
-              <span className="spacer" />
-              {d.word.cefr && <span className="tag">{d.word.cefr}</span>}
+              <button className="btn text" style={{ paddingLeft: 0 }} onClick={() => speak(word.term)}>🔊 Dinle</button>
+              {word.cefr && <span className="tag">{word.cefr}</span>}
             </div>
-            <p style={{ fontSize: 18 }}>{d.word.meaning_tr || <span className="muted">Türkçesi yok</span>}</p>
-            {d.word.example && <p className="muted">“{d.word.example}”</p>}
-            {d.pronunciation && (
-              <div className="card">
+            <p style={{ fontSize: "1.2rem", marginTop: 12 }}>{word.meaning_tr || <span className="muted">Türkçesi eklenmemiş</span>}</p>
+            {word.example && <p className="muted">“{word.example}”</p>}
+            {pron && (
+              <div className="panel" style={{ margin: "20px 0" }}>
                 <h3>Telaffuz</h3>
-                {d.pronunciation.variants.slice(0, 2).map((v, i) => (
-                  <div key={i} className="row"><b>{v.ipa}</b><span className="muted">≈ {v.tr_approx}</span></div>
+                {pron.variants.slice(0, 2).map((v, i) => (
+                  <p key={i} style={{ margin: "4px 0" }}><b>{v.ipa}</b> <span className="muted">yaklaşık okunuş: {v.tr_approx}</span></p>
                 ))}
-                <p className="muted small" style={{ marginBottom: 0 }}>{d.pronunciation.legend}</p>
+                <p className="small muted" style={{ margin: "8px 0 0" }}>{pron.legend}</p>
               </div>
             )}
-            {d.examples.length > 0 && (
-              <div className="card">
-                <h3>Örnek cümleler <span className="muted small">(Tatoeba)</span></h3>
-                {d.examples.map((x, i) => (
-                  <p key={i} style={{ margin: "6px 0" }}>{x.en}<br /><span className="muted small">{x.tr} · <a href={x.source} target="_blank" rel="noreferrer">kaynak</a></span></p>
-                ))}
-              </div>
-            )}
+            <h3>Hafıza</h3>
             <p className="muted small">
-              {d.word.reps} tekrar · {d.word.lapses} kez unutuldu · sıradaki tekrar {new Date(d.word.due).toLocaleDateString("tr-TR")}
-              {d.word.stability ? ` · hafıza dayanıklılığı ≈ ${Math.round(d.word.stability)} gün` : ""}
+              {word.reps ? `${word.reps} kez tekrar edildi, ${word.lapses} kez unutuldu. ` : "Henüz tekrar edilmedi. "}
+              Sıradaki tekrar {fmtDate(word.due)}.
+              {word.stability ? ` Hafızada kalma süresi yaklaşık ${Math.round(word.stability)} gün.` : ""}
             </p>
-            <div className="row">
-              <button className="btn secondary" onClick={() => setEdit(true)}>Düzenle</button>
-              <button className="btn secondary" onClick={toggleSuspend}>{d.word.suspended ? "Tekrara geri al" : "Tekrardan çıkar"}</button>
+            {reviews.length > 0 && <p className="small muted">Son cevaplar: {reviews.slice(0, 8).map((r) => ["", "✗", "~", "✓", "✓✓"][r.rating]).join(" ")}</p>}
+            <div className="row" style={{ marginTop: 24 }}>
+              <button className="btn quiet" onClick={() => setEdit(true)}>Düzenle</button>
+              <button className="btn quiet" onClick={async () => { await updateWord(word.id, { suspended: !word.suspended }); onChanged(); onClose(); }}>
+                {word.suspended ? "Tekrara geri al" : "Tekrardan çıkar"}
+              </button>
               <span className="spacer" />
-              <button className="btn danger" onClick={remove}>Sil</button>
+              <button className="btn danger" onClick={async () => {
+                if (!confirm(`"${word.term}" kartı ve tekrar geçmişi silinsin mi?`)) return;
+                await deleteWord(word.id); onChanged(); onClose();
+              }}>Sil</button>
             </div>
           </>
         )}
@@ -96,59 +86,71 @@ function WordModal({ id, onClose, onChanged }: { id: number; onClose: () => void
 }
 
 export default function Words() {
+  const { reload } = useApp();
   const [words, setWords] = useState<Word[] | null>(null);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
-  const [open, setOpen] = useState<number | null>(null);
-  const [adding, setAdding] = useState(false);
+  const [open, setOpen] = useState<Word | null>(null);
   const [form, setForm] = useState({ term: "", meaning_tr: "", example: "" });
   const [err, setErr] = useState("");
 
-  const load = () => api<Word[]>(`/words?filter=${filter}&q=${encodeURIComponent(q)}`).then(setWords).catch((e) => setErr(e.message));
-  useEffect(() => { const t = setTimeout(load, 200); return () => clearTimeout(t); }, [q, filter]); // eslint-disable-line
+  const load = () => listWords(q, filter).then(setWords);
+  useEffect(() => { const t = setTimeout(load, 150); return () => clearTimeout(t); }, [q, filter]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function add() {
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
     setErr("");
     try {
-      await api("/words", { body: form });
+      await addWord(form.term, form.meaning_tr, form.example);
       setForm({ term: "", meaning_tr: "", example: "" });
-      setAdding(false);
       load();
+      reload();
     } catch (e) { setErr((e as Error).message); }
   }
 
   return (
-    <div>
-      <div className="row"><h1 style={{ margin: 0 }}>Kelimeler</h1><span className="spacer" /><button className="btn" onClick={() => setAdding((a) => !a)}>＋ Ekle</button></div>
-      <p className="muted small">Koçun derslerde öğrettiği kelimeler buraya kendiliğinden eklenir.</p>
-      {err && <div className="alert">{err}</div>}
-      {adding && (
-        <div className="card">
-          <label className="field"><span>İngilizce kelime ya da kalıp</span><input type="text" value={form.term} onChange={(e) => setForm({ ...form, term: e.target.value })} /></label>
-          <label className="field"><span>Türkçesi</span><input type="text" value={form.meaning_tr} onChange={(e) => setForm({ ...form, meaning_tr: e.target.value })} /></label>
-          <label className="field"><span>Örnek cümle (isteğe bağlı)</span><input type="text" value={form.example} onChange={(e) => setForm({ ...form, example: e.target.value })} /></label>
-          <button className="btn" disabled={!form.term.trim()} onClick={add}>Kartı ekle</button>
+    <div className="page">
+      <h1>Kelimelerim</h1>
+      <p className="lede">Koçun derslerde öğrettiği kelimeler buraya kendiliğinden gelir. Kendin de ekleyebilirsin.</p>
+
+      <form className="panel" onSubmit={add} style={{ margin: "20px 0" }}>
+        <div className="row" style={{ alignItems: "flex-end" }}>
+          <label className="field" style={{ flex: "1 1 180px", margin: 0 }}><span>İngilizce</span>
+            <input type="text" value={form.term} onChange={(e) => setForm({ ...form, term: e.target.value })} placeholder="ör. fully booked" /></label>
+          <label className="field" style={{ flex: "1 1 180px", margin: 0 }}><span>Türkçesi</span>
+            <input type="text" value={form.meaning_tr} onChange={(e) => setForm({ ...form, meaning_tr: e.target.value })} placeholder="tamamen dolu" /></label>
+          <label className="field" style={{ flex: "2 1 240px", margin: 0 }}><span>Örnek cümle</span>
+            <input type="text" value={form.example} onChange={(e) => setForm({ ...form, example: e.target.value })} placeholder="İsteğe bağlı" /></label>
+          <button className="btn" disabled={!form.term.trim()}>Kart ekle</button>
         </div>
-      )}
-      <input type="text" placeholder="Ara…" value={q} onChange={(e) => setQ(e.target.value)} style={{ margin: "12px 0 8px" }} />
-      <div className="chips" style={{ marginBottom: 12 }}>
-        {Object.entries(FILTERS).map(([k, v]) => <button key={k} className={`chip ${filter === k ? "on" : ""}`} onClick={() => setFilter(k)}>{v}</button>)}
+        {err && <div className="alert">{err}</div>}
+      </form>
+
+      <div className="row" style={{ marginBottom: 12 }}>
+        <input type="text" style={{ maxWidth: 280 }} placeholder="Kelimelerde ara" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Kelimelerde ara" />
+        <div className="choices">
+          {Object.entries(FILTERS).map(([k, v]) => <button key={k} className={`choice ${filter === k ? "on" : ""}`} onClick={() => setFilter(k)}>{v}</button>)}
+        </div>
       </div>
+
       {!words ? <div className="spinner" /> : words.length === 0 ? (
-        <p className="muted">Burada henüz kart yok. Bir ders yaptığında koçun öğrettiği kelimeler kendiliğinden gelir.</p>
+        <p className="muted" style={{ marginTop: 24 }}>{q || filter !== "all" ? "Bu aramaya uyan kart yok." : "Henüz kartın yok. İlk dersten sonra koçun öğrettiği kelimeler burada olacak."}</p>
       ) : (
-        <div className="list">
-          {words.map((w) => (
-            <button key={w.id} className="list-item" onClick={() => setOpen(w.id)} style={{ opacity: w.suspended ? 0.5 : 1 }}>
-              <span style={{ flex: 1 }}><b>{w.term}</b><div className="muted small">{w.meaning_tr}</div></span>
-              {w.cefr && <span className="tag">{w.cefr}</span>}
-              {w.is_due && !w.suspended && <span className="tag warn">tekrar</span>}
-              {(w.stability ?? 0) >= 21 && <span className="tag good">oturdu</span>}
-            </button>
-          ))}
-        </div>
+        <table className="word-table">
+          <thead><tr><th>Kelime</th><th>Türkçesi</th><th className="hide-sm">Seviye</th><th className="hide-sm">Sıradaki tekrar</th></tr></thead>
+          <tbody>
+            {words.map((w) => (
+              <tr key={w.id} onClick={() => setOpen(w)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setOpen(w)} style={{ opacity: w.suspended ? 0.5 : 1 }}>
+                <td><b>{w.term}</b></td>
+                <td>{w.meaning_tr}</td>
+                <td className="hide-sm">{w.cefr && <span className="tag">{w.cefr}</span>}</td>
+                <td className="hide-sm">{w.suspended ? <span className="muted">Tekrardan çıkarıldı</span> : w.is_due ? <span className="tag red">Şimdi</span> : fmtDate(w.due)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
-      {open !== null && <WordModal id={open} onClose={() => setOpen(null)} onChanged={load} />}
+      {open && <WordDrawer word={open} onClose={() => setOpen(null)} onChanged={() => { load(); reload(); }} />}
     </div>
   );
 }

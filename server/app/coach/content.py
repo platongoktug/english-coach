@@ -1,4 +1,4 @@
-"""Loads the coach's teaching material from backend/content."""
+"""Loads the coach's teaching material from the shared content/ folder."""
 
 from __future__ import annotations
 

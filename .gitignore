@@ -10,3 +10,5 @@ data/
 *.db-wal
 *.db-shm
 *.tsbuildinfo
+public/data/
+frontend/dist/

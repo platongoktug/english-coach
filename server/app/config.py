@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-CONTENT_DIR = BACKEND_DIR / "content"
+CONTENT_DIR = Path(os.environ.get("CONTENT_DIR", str(BACKEND_DIR.parent / "content")))
 
 
 def _env(name: str, default: str = "") -> str:
@@ -40,7 +40,7 @@ class Settings:
     app_token: str = field(default_factory=lambda: _env("APP_TOKEN"))
 
     # Static frontend build
-    static_dir: Path = field(default_factory=lambda: Path(_env("STATIC_DIR", str(BACKEND_DIR / "static"))))
+    static_dir: Path = field(default_factory=lambda: Path(_env("STATIC_DIR", str(BACKEND_DIR.parent / "frontend" / "dist"))))
 
     @property
     def db_url(self) -> str:

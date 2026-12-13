@@ -1,7 +1,8 @@
-// Minimal offline shell: network-first for everything, cached app shell as fallback.
-const CACHE = "coach-shell-v1";
+// Offline shell: network first, cached copy as fallback. Model calls are never cached.
+const CACHE = "coach-v2";
+const scope = self.registration.scope;
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icon.svg"])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([scope, scope + "manifest.webmanifest", scope + "icon.svg"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
@@ -10,16 +11,13 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.pathname.startsWith("/api/")) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        if (res.ok && url.origin === location.origin) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("/")))
+      .catch(() => caches.match(e.request).then((r) => r || caches.match(scope)))
   );
 });
